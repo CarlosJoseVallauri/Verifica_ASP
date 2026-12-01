@@ -1,0 +1,242 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="RISO_011226.SiteMaster" %>
+
+
+<!DOCTYPE html>
+<html lang="it">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title><%: Page.Title %> | GamePass</title>
+
+    <!-- Bootstrap CDN -->
+    <link href="Content/bootstrap.min.css"
+          rel="stylesheet" />
+
+    <!-- Google Fonts -->
+    <link href="Content/googlefonts.css"
+          rel="stylesheet" />
+
+    <style>
+        :root {
+            --gp-bg: #0b0b16;
+            --gp-card: #17172a;
+            --gp-purple: #7c3aed;
+            --gp-blue: #2563eb;
+            --gp-cyan: #22d3ee;
+            --gp-text: #f1f5f9;
+            --gp-muted: #9ca3af;
+        }
+
+        body {
+            background: var(--gp-bg);
+            color: var(--gp-text);
+            font-family: 'Roboto', sans-serif;
+            min-height: 100vh;
+        }
+
+        .gp-navbar {
+            background: #11111f;
+            border-bottom: 1px solid #292943;
+            box-shadow: 0 4px 20px rgba(0,0,0,.35);
+        }
+
+        .gp-brand {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white !important;
+            letter-spacing: 1px;
+        }
+
+        .gp-brand span {
+            color: var(--gp-cyan);
+        }
+
+        .gp-nav-link {
+            color: #cbd5e1 !important;
+            margin: 0 6px;
+            transition: .2s;
+        }
+
+        .gp-nav-link:hover {
+            color: var(--gp-cyan) !important;
+        }
+
+        .gp-main {
+            min-height: 75vh;
+            padding-top: 35px;
+            padding-bottom: 50px;
+        }
+
+        .gp-footer {
+            background: #11111f;
+            border-top: 1px solid #292943;
+            padding: 25px 0;
+            color: var(--gp-muted);
+            text-align: center;
+        }
+
+        .gp-user {
+            color: var(--gp-cyan);
+            font-weight: 500;
+        }
+
+        .gp-btn {
+            background: linear-gradient(90deg,
+                var(--gp-purple), var(--gp-blue));
+            border: none;
+            color: white;
+            border-radius: 8px;
+            padding: 8px 18px;
+        }
+
+        .gp-btn:hover {
+            color: white;
+            opacity: .9;
+        }
+
+        .gp-card {
+            background: var(--gp-card);
+            border: 1px solid #292943;
+            border-radius: 14px;
+            overflow: hidden;
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .gp-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(124,58,237,.25);
+        }
+
+        .gp-title {
+            font-family: 'Orbitron', sans-serif;
+            color: white;
+        }
+
+        .gp-muted {
+            color: var(--gp-muted);
+        }
+    </style>
+
+    <asp:ContentPlaceHolder ID="HeadContent"
+        runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+
+<body>
+    <form id="form1" runat="server">
+
+        <asp:ScriptManager ID="ScriptManager1"
+            runat="server">
+        </asp:ScriptManager>
+
+        <!-- NAVBAR -->
+        <nav class="navbar navbar-expand-lg gp-navbar">
+            <div class="container">
+
+                <a class="navbar-brand gp-brand"
+                   runat="server"
+                   href="~/Default.aspx">
+                    GAME<span>PASS</span>
+                </a>
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#gpNavbar">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse"
+                     id="gpNavbar">
+
+                    <ul class="navbar-nav me-auto">
+
+                        <li class="nav-item">
+                            <a class="nav-link gp-nav-link"
+                               runat="server"
+                               href="~/Default.aspx">
+                                Catalogo
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link gp-nav-link"
+                               runat="server"
+                               href="~/Libreria.aspx">
+                                La mia libreria
+                            </a>
+                        </li>
+
+                    </ul>
+
+                    <!-- Utente autenticato -->
+                    <asp:Panel ID="pnlUser"
+                        runat="server"
+                        Visible="false"
+                        CssClass="d-flex align-items-center gap-3">
+
+                        <span class="gp-user">
+                            <asp:Label ID="lblUsername"
+                                runat="server">
+                            </asp:Label>
+                        </span>
+
+                        <asp:LinkButton ID="btnLogout"
+                            runat="server"
+                            CssClass="btn btn-outline-light btn-sm"
+                            OnClick="btnLogout_Click">
+                            Logout
+                        </asp:LinkButton>
+
+                    </asp:Panel>
+
+                    <!-- Utente non autenticato -->
+                    <asp:Panel ID="pnlGuest"
+                        runat="server"
+                        Visible="true">
+
+                        <a class="btn gp-btn"
+                           runat="server"
+                           href="~/Login.aspx">
+                            Accedi
+                        </a>
+
+                    </asp:Panel>
+
+                </div>
+            </div>
+        </nav>
+
+        <!-- CONTENUTO DELLE PAGINE -->
+        <main class="container gp-main">
+
+            <asp:ContentPlaceHolder ID="MainContent"
+                runat="server">
+            </asp:ContentPlaceHolder>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="gp-footer">
+            <div class="container">
+                <p class="mb-1">
+                    <strong>GAMEPASS</strong> – Next Level Gaming
+                </p>
+
+                <small>
+                    Il tuo mondo videoludico, tutto in un unico posto.
+                    &copy; <%: DateTime.Now.Year %>
+                </small>
+            </div>
+        </footer>
+
+        <!-- Bootstrap JavaScript CDN -->
+        <script src="Scripts/bootstrap.bundle.min.js">
+        </script>
+
+    </form>
+</body>
+</html>
